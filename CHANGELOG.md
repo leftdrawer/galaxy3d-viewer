@@ -2,6 +2,15 @@
 
 > 규칙: 상위 `C:\AI Projects\AGENTS.md`. 최신 항목이 위. 작업 규칙은 `AGENTS.md`.
 
+## 2026-11-30 — 폰·태블릿 화면 비교
+
+- 무엇: 홈, 보는 법, 오류, 여는 중, 끌어다 놓기, 감상, 조절, 크기 보정을 360·390·430·768·1024px에서 찍어 기준 그림과 비교한다. GitHub Actions에서 Chromium으로 돌리고, 어긋나면 배포로 가지 않는다. 입체 캔버스와 구슬은 한 프레임으로 굳힌 뒤 가장자리만 허용한다.
+- 왜: eunho-fx와 한글 줄바꿈(`word-break: keep-all`)이 좁은 폭에서 레이아웃을 바꾸는지 보려는 것.
+- 고친 것: 360·390px에서 크기 보정 신용카드 상자(약 324px)가 창 오른쪽 밖으로 잘렸다. 상자 mm는 그대로 두고 좁은 창의 좌우 여백만 줄였다. 서비스 워커 캐시는 `g3d-v13`.
+- 관련 파일: `tests/visual/`, `playwright.config.js`, `package.json`, `.github/workflows/pages.yml`, `web/index.html`, `web/sw.js`
+- CI: 화면 비교는 `ubuntu-24.04`에서 돈다. `ubuntu-latest`가 26.04가 되면서 Playwright 1.57이 Chromium 의존성 설치를 거절했다.
+- 작업자: Cursor Cloud Agent
+
 ## 2026-11-25 — libraries.dev 효과 적용 (eunho-fx)
 
 - 무엇: 은호당님 지시("libraries.dev 효과 컴포넌트 중 어울리는 것을 내 AI 페이지 전부에 적용"). libraries.dev 라이브러리(border-beam·thinking-orbs·liquid-gooey·metal-fx·img-fx)는 React 18 전용이라, 같은 효과를 React 없이 쓰는 공용 파일 eunho-fx 1.0(CSS+JS, gzip 약 10KB, thinking-orbs 엔진 MIT 포함)을 붙였다.

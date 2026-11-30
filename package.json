@@ -1,0 +1,16 @@
+{
+  "name": "galaxy3d-viewer",
+  "private": true,
+  "type": "module",
+  "description": "갤럭시 3D 뷰어. 시각 회귀는 Playwright로 폰·태블릿 너비를 비교한다.",
+  "scripts": {
+    "test": "playwright test",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "fixtures": "node tests/visual/make-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-kr": "5.2.9",
+    "@playwright/test": "1.57.0"
+  }
+}
