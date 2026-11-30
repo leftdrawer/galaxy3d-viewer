@@ -35,8 +35,33 @@ jobs:
       - name: 브라우저 테스트용 순수 JS 검사
         run: node web/stereo.test.mjs
 
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: 의존성
+        run: npm ci
+      - name: Chromium
+        run: npx playwright install --with-deps chromium
+      - name: 화면 비교
+        run: npx playwright test
+      - name: 어긋난 화면
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14
+
   build:
-    needs: test
+    needs: [test, visual]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:

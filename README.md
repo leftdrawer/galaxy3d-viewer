@@ -20,6 +20,8 @@
 python -m pytest core -v     # samples/ 필요
 node web/stereo.test.mjs
 node web/heic.test.mjs       # samples/ 필요
+npm test                     # 화면 비교. 기준 그림은 리눅스 Chromium
+npm run test:visual:update  # 기준 그림을 다시 찍을 때
 ```
 
 ## 라이선스 참고

@@ -134,6 +134,10 @@
   #panel .btns { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-top: var(--spacing-4); }
 
   dialog { background: var(--card); color: var(--text); border: 1px solid var(--color-icon-secondary); border-radius: var(--radius-container); padding: var(--spacing-6); max-width: min(560px, calc(100% - var(--spacing-8))); }
+  /* 기본 px/mm이면 신용카드 상자(약 324px)가 좁은 창 여백에 잘린다. 상자 크기는 mm 기준이라 줄이지 않고 여백만 좁힌다. */
+  @media (max-width: 400px) {
+    dialog { width: calc(100% - var(--spacing-2)); max-width: calc(100% - var(--spacing-2)); padding-inline: var(--spacing-2); }
+  }
   dialog::backdrop { background: color-mix(in srgb, var(--color-overlay) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   dialog h2 { margin: 0 0 8px; font-size: var(--text-heading-2-size); line-height: 1.35; font-weight: var(--text-heading-2-weight); }
   dialog p { color: var(--dim); margin: 0 0 var(--spacing-4); font-size: var(--text-body-size); line-height: 1.55; }

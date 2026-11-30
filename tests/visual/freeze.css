@@ -1,0 +1,8 @@
+/* 스크린샷 순간에 남은 CSS 움직임·캐럿을 멈춘다. 캔버스는 테스트에서 따로 한 프레임으로 굳힌다. */
+*, *::before, *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  caret-color: transparent !important;
+}
