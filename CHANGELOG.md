@@ -8,6 +8,7 @@
 - 왜: eunho-fx와 한글 줄바꿈(`word-break: keep-all`)이 좁은 폭에서 레이아웃을 바꾸는지 보려는 것.
 - 고친 것: 360·390px에서 크기 보정 신용카드 상자(약 324px)가 창 오른쪽 밖으로 잘렸다. 상자 mm는 그대로 두고 좁은 창의 좌우 여백만 줄였다. 서비스 워커 캐시는 `g3d-v13`.
 - 관련 파일: `tests/visual/`, `playwright.config.js`, `package.json`, `.github/workflows/pages.yml`, `web/index.html`, `web/sw.js`
+- CI: 화면 비교는 `ubuntu-24.04`에서 돈다. `ubuntu-latest`가 26.04가 되면서 Playwright 1.57이 Chromium 의존성 설치를 거절했다.
 - 작업자: Cursor Cloud Agent
 
 ## 2026-11-25 — libraries.dev 효과 적용 (eunho-fx)

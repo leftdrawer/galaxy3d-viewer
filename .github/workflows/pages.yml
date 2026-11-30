@@ -36,7 +36,8 @@ jobs:
         run: node web/stereo.test.mjs
 
   visual:
-    runs-on: ubuntu-latest
+    # 기준 그림은 Ubuntu 24.04에서 찍었다. ubuntu-latest(26.04)에서는 Playwright 1.57이 Chromium 의존성을 설치하지 못한다.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
