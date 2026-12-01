@@ -2,6 +2,15 @@
 
 > 규칙: 상위 `C:\AI Projects\AGENTS.md`. 최신 항목이 위. 작업 규칙은 `AGENTS.md`.
 
+## 2026-12-01 — gemini-frontend-design 9차 글자 단계
+
+- 무엇: google-gemini/demolab `gemini-frontend-design` 규칙(Apache-2.0)으로 Astryx 글자 토큰을 덮어써(`--text-supporting-size` 13px, 본문·라벨 15px, 큰 글자·소제목 18px) 본문 크기를 13/15/18 세 단계로 줄이고 12.8px 글자를 없앴다. 감상 패널에서 잘리던 안내 글이 들어맞는다. 서비스 워커 캐시 `g3d-v14`.
+- 왜: 은호당님 지시(12-01, "제미나이 스킬을 바탕으로 모두 과감하게 적용해도 돼"). 색·입체 장면·문구 그대로.
+- 커밋: `6f95062`(변경), `5b4baa7`(기준 그림 34장, CI run 46618569632 결과물). PR #5 → `6ea1c26`(12-01 18:45 KST 병합).
+- 배포: GitHub Pages 워크플로 run 46619701254 성공. 공개 `index.html` 해시가 로컬과 같고, 1440·390 화면을 공개 주소에서 확인했다.
+- 관련 파일: `web/index.html`, `web/sw.js`, `tests/visual/baselines/`
+- 작업자: Grok Bot (백업: `C:\Users\phlog\ai-audit\backups\20261201-1825-round9b\`)
+
 ## 2026-11-30 — 폰·태블릿 화면 비교
 
 - 무엇: 홈, 보는 법, 오류, 여는 중, 끌어다 놓기, 감상, 조절, 크기 보정을 360·390·430·768·1024px에서 찍어 기준 그림과 비교한다. GitHub Actions에서 Chromium으로 돌리고, 어긋나면 배포로 가지 않는다. 입체 캔버스와 구슬은 한 프레임으로 굳힌 뒤 가장자리만 허용한다.
