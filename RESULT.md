@@ -8,3 +8,8 @@
 - 증거: C:/Users/phlog/Documents/Codex/2026-09-03/goal-read-https-chatcut-io-chatgpt/cursor-effects-verification/ 및 cursor-effects-verification-normal/.
 - 다음 단계: 작업 브랜치 변경 검토 후 프로젝트 규칙에 따른 운영 반영. 이번 제거와 별도로 새 시각 효과 적용안은 아직 설계 단계.
 - 동기화/막힌 점: 작업 브랜치에서 커밋·push 대상으로 준비. main 병합·운영 배포는 아직 하지 않음. 실제 동기화 결과는 C:/AI Projects/RESULT.md에 기록.
+
+## 운영 반영 승인
+
+- 2026-12-04 사용자 승인 완료. 이 브랜치에서 PR 검사 후 main 병합·기존 배포 경로 적용.
+- 최신 배포 상태·실제 응답 검증은 C:/AI Projects/cursor-effects-deployment-2026-12-04.md를 참조. 앞의 승인 대기 상태는 해소됨.
