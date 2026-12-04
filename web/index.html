@@ -265,7 +265,6 @@
   if(!window.EunhoFX) return;
   var FX = window.EunhoFX, $ = function(id){ return document.getElementById(id); };
   FX.metal(document.querySelector('#home h1'));                       // Liquid metal: 제목에 은빛이 스친다
-  FX.auto({ magnetic: '.pick', light: '.pick, .drop' });               // Magnetic UI·커서 빛 (마우스 화면만)
   // Border beam: 파일을 끌어 올리면 놓을 자리 둘레에 빛이 돈다
   var drop = $('drop');
   if(drop){ var db = FX.beam(drop, {active:false});
