@@ -2,6 +2,33 @@
 import assert from 'node:assert/strict';
 import { estimateDx, judge } from './stereo.js';
 import './heic.unit.test.mjs';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+// GitHub Pages의 Cache Storage는 같은 호스트의 다른 앱도 사용한다.
+{
+  const handlers = {};
+  const names = new Set(['g3d-v1','g3d-v9','g3d-v12-preview','g3d-photos','other-app-v1']);
+  let current, claimed = false;
+  const self = {
+    addEventListener(type, handler) { handlers[type] = handler; },
+    skipWaiting() {},
+    clients: { claim() { claimed = true; } },
+  };
+  const caches = {
+    async open(name) { current = name; names.add(name); return { async addAll() {} }; },
+    async keys() { return [...names]; },
+    async delete(name) { return names.delete(name); },
+  };
+  runInNewContext(readFileSync(new URL('./sw.js', import.meta.url), 'utf8'), { self, caches });
+  for (const type of ['install','activate']) {
+    let pending;
+    handlers[type]({ waitUntil(task) { pending = task; } });
+    await pending;
+  }
+  assert.equal(claimed, true);
+  assert.deepEqual(names, new Set([current,'g3d-v12-preview','g3d-photos','other-app-v1']));
+}
 
 // 무늬 있는 오른눈 그림을 만들고, 왼눈은 12px 오른쪽으로 민 그림. 둘을 SBS로 붙인다.
 const w = 640, h = 360, shift = 12;
